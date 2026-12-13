@@ -1,0 +1,114 @@
+Offline integration suite. Gemini and Tavily replies were simulated.
+
+✔ invalid requests receive HTTP 400 without a model call (188.962667ms)
+✔ all tones send the same policies and return only the Gemini reply (18.159708ms)
+✔ policy acceptance requests pass through the SDK and return the simulated replies (18.759875ms)
+✔ blank model replies and upstream errors receive a generic HTTP 502 (2.987459ms)
+✔ invalid interview input receives HTTP 400 without a model call (192.467125ms)
+✔ LangChain sends the rubric separately from the interview record and returns plain text (26.976875ms)
+✔ correct, partial, incorrect and irrelevant answers return simulated evaluations (14.745834ms)
+✔ the API returns a generic HTTP 502 for blank, invalid or failed model responses (19.750584ms)
+✔ invalid profiles return HTTP 400 without calling Gemini or Tavily (197.644334ms)
+Career search executions { name: 'tavily_search', searchCalls: 1, verifiedSourceCount: 1 }
+✔ the agent receives the profile, runs Tavily and returns only final sourced text (50.836209ms)
+Career search executions { name: 'tavily_search', searchCalls: 1, verifiedSourceCount: 1 }
+✔ empty skills are accepted and the default roadmap is four weeks (9.804375ms)
+Career search executions { name: 'tavily_search', searchCalls: 1, verifiedSourceCount: 1 }
+Career search executions { name: 'tavily_search', searchCalls: 1, verifiedSourceCount: 1 }
+Career search executions { name: 'tavily_search', searchCalls: 1, verifiedSourceCount: 1 }
+✔ frontend, AI beginner and alternate-location profiles reach search and synthesis (21.201584ms)
+Career search executions { name: 'tavily_search', searchCalls: 1, verifiedSourceCount: 0 }
+Career search executions { name: 'tavily_search', searchCalls: 1, verifiedSourceCount: 0 }
+Career search executions { name: 'tavily_search', searchCalls: 1, verifiedSourceCount: 1 }
+✔ skipped, failed or empty searches and fabricated sources fail closed (25.376542ms)
+get_university_information executed { topic: 'LiBrArY', found: true }
+get_university_information executed { topic: 'hostel Wi-Fi', found: false }
+✔ the lookup normalizes topics and the Zod tool validates and logs actual calls (38.075625ms)
+✔ invalid prompts return HTTP 400 before calling Gemini (96.583666ms)
+get_university_information executed { topic: 'library', found: true }
+get_university_information executed { topic: 'library', found: true }
+get_university_information executed { topic: 'fees', found: true }
+get_university_information executed { topic: 'attendance', found: true }
+get_university_information executed { topic: 'examination', found: true }
+get_university_information executed { topic: 'fees', found: true }
+get_university_information executed { topic: 'scholarship', found: true }
+get_university_information executed { topic: 'fees', found: true }
+get_university_information executed { topic: 'hostel Wi-Fi', found: false }
+✔ the agent executes each requested lookup and returns only the final answer (142.468375ms)
+get_university_information executed { topic: 'hostel Wi-Fi', found: false }
+✔ unsupported topics and skipped lookups cannot return guessed policies (8.874042ms)
+✔ blank answers and upstream failures return generic HTTP 502 errors (6.628209ms)
+Expense tool executed { name: 'get_total_expenses', input: {} }
+Expense tool executed { name: 'get_category_expenses', input: { category: 'food' } }
+Expense tool executed { name: 'get_expense_breakdown', input: {} }
+Expense tool executed { name: 'get_budget_status', input: { proposedAmount: 8000 } }
+Expense tool executed { name: 'add_expense', input: { category: 'food', amount: 25 } }
+✔ JavaScript calculations match the reference data and handle empty and over-budget data (18.892875ms)
+✔ each tool runs independently and validates its input (27.266917ms)
+✔ invalid API requests return HTTP 400 without calling Gemini (67.902459ms)
+Expense tool executed { name: 'get_total_expenses', input: {} }
+Expense tool executed { name: 'get_category_expenses', input: { category: 'food' } }
+Expense tool executed { name: 'get_expense_breakdown', input: {} }
+Expense tool executed { name: 'get_budget_status', input: {} }
+Expense tool executed { name: 'get_budget_status', input: { proposedAmount: 8000 } }
+Expense tool executed { name: 'get_expense_breakdown', input: {} }
+Expense tool executed { name: 'get_category_expenses', input: { category: 'rent' } }
+Expense tool executed { name: 'get_expense_breakdown', input: {} }
+Expense tool executed { name: 'get_budget_status', input: {} }
+✔ the agent receives real calculation results for individual and combined questions (172.859ms)
+Expense tool executed { name: 'add_expense', input: { category: 'food', amount: 25.5 } }
+Expense tool executed { name: 'add_expense', input: { category: 'food', amount: 25.5 } }
+Expense tool executed { name: 'add_expense', input: { category: 'food', amount: 25.5 } }
+Expense tool executed { name: 'add_expense', input: { category: 'food', amount: 25.5 } }
+Expense tool executed { name: 'add_expense', input: { category: 'food', amount: 25.5 } }
+Expense tool executed { name: 'add_expense', input: { category: 'food', amount: 25.5 } }
+Expense tool executed { name: 'get_total_expenses', input: {} }
+✔ updates require exact authorization and commit once after a successful answer (29.6925ms)
+✔ skipped lookups and provider failures do not return guessed figures (5.44125ms)
+✔ catalogue operations normalize names and enforce inclusive price, RAM and stock rules (21.143292ms)
+✔ bundle calculation checks combined price, aggregate stock and missing products (0.596666ms)
+✔ tool schemas reject invalid arguments before execution (2.858416ms)
+✔ blank and invalid prompts return HTTP 400 without invoking Gemini (63.000375ms)
+Shopping tool executed { name: 'search_product', input: { productName: 'MacBook Air' } }
+Shopping tool executed {
+  name: 'filter_products',
+  input: { category: 'laptop', maxPrice: 60000 }
+}
+Shopping tool executed { name: 'check_stock', input: { productName: 'Dell Inspiron' } }
+Shopping tool executed {
+  name: 'filter_products',
+  input: { category: 'laptop', maxPrice: 60000, minRamGB: 16 }
+}
+✔ store-only questions and a general question do not use web search (187.662666ms)
+Shopping tool executed {
+  name: 'filter_products',
+  input: { category: 'laptop', maxPrice: 60000 }
+}
+Shopping tool executed { name: 'filter_products', input: { category: 'accessories' } }
+Shopping tool executed {
+  name: 'calculate_bundle',
+  input: { items: [ [Object], [Object] ], maxPrice: 60000 }
+}
+✔ the agent can look up two categories and quote one bundle within the shared budget (13.462792ms)
+Shopping tool executed { name: 'tavily_search' }
+Shopping tool executed { name: 'search_product', input: { productName: 'ASUS Vivobook' } }
+✔ external comparisons deliver retrieved URLs and disclose configuration uncertainty (11.316625ms)
+Shopping tool executed { name: 'tavily_search' }
+Shopping tool executed { name: 'search_product', input: { productName: 'MacBook Air' } }
+✔ current market research can use Tavily without claiming a store comparison (10.458292ms)
+✔ without Tavily credentials the agent can still use catalogue tools (9.845542ms)
+Shopping tool executed { name: 'tavily_search' }
+Shopping tool executed { name: 'search_product', input: { productName: 'ASUS Vivobook' } }
+Shopping tool executed { name: 'tavily_search' }
+Shopping tool executed { name: 'search_product', input: { productName: 'ASUS Vivobook' } }
+Shopping tool executed { name: 'tavily_search' }
+Shopping tool executed { name: 'search_product', input: { productName: 'ASUS Vivobook' } }
+✔ rejects unverified links, missing variant disclosure, search failure and model failure (24.6175ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1161.115625
