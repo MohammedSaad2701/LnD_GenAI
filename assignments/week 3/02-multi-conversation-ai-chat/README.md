@@ -43,6 +43,8 @@ HTTP 200 returns the same UUID and a reply.
 
 React state holds the sidebar, transcript, and draft text for each chat. The tutor holds successful turns in server RAM, keyed by UUID. The browser sends only the UUID and the current prompt. The server builds the LangChain input from the tutor instructions, the selected history, and the new prompt. A page refresh replaces the browser's chat list with a blank chat. Earlier histories stay in server RAM until cleared through the tutor API or the server process ends.
 
+To reopen saved chats after a refresh, enable the [optional Assignment 03 backend](../03-persistent-conversation-history/README.md#reopen-chats-in-the-assignment-02-ui).
+
 ## Acceptance checks
 
 | Scenario | Expected behaviour |
