@@ -1,3 +1,4 @@
 # Week 3
 
 - [Assignment 01 · Memory-Enabled Coding Tutor](01-memory-enabled-coding-tutor/README.md)
+- [Assignment 02 · Multi-Conversation AI Chat UI](02-multi-conversation-ai-chat/README.md)
